@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "igym-design",
-  "version": "1.0.1",
-  "description": "Apply the iGym Design System to an existing site's navigation, previews, controls, and light and dark themes.",
+  "version": "1.1.0",
+  "description": "Use DesignDashboard to apply the iGym Design System to an existing site's navigation, previews, controls, and light and dark themes.",
   "author": {
     "name": "Pikapimon",
     "url": "https://github.com/Pikapimon"
@@ -19,12 +19,12 @@
       "interface": {
         "displayName": "iGym Design",
         "shortDescription": "Restyle docs, component libraries, and previews with iGym Design",
-        "longDescription": "Adapt the sidebar, header search, preview frames, and controls while preserving existing routes and interactions. Includes modular CSS, reference screenshots, and an offline demo.",
+        "longDescription": "DesignDashboard adapts the sidebar, header search, preview frames, and controls while preserving existing routes and interactions. Includes modular CSS, reference screenshots, and an offline demo.",
         "developerName": "Pikapimon",
         "category": "Design",
         "brandColor": "#C6F432",
         "defaultPrompt": [
-          "Restyle the navigation and previews on this site with iGym Design. Keep the existing content and behavior.",
+          "Use DesignDashboard to restyle the navigation and previews on this site. Keep the existing content and behavior.",
           "Update only the toolbar, segmented controls, and filters. Check both light and dark themes."
         ]
       }

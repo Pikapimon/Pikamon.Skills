@@ -1,4 +1,0 @@
-interface:
-  display_name: "iGym Viewer Restyle"
-  short_description: "Apply iGym styles to site navigation, previews, and controls"
-  default_prompt: "Use $igym-viewer-restyle to restyle this site's navigation, preview area, and controls while preserving its content and behavior."

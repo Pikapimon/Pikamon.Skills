@@ -1,0 +1,4 @@
+interface:
+  display_name: "DesignDashboard"
+  short_description: "Apply iGym styles to site navigation, previews, and controls"
+  default_prompt: "Use $design-dashboard to restyle this site's navigation, preview area, and controls while preserving its content and behavior."

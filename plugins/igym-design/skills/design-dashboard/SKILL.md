@@ -1,9 +1,9 @@
 ---
-name: igym-viewer-restyle
-description: "Apply the iGym Design System viewer style to an existing design system, component library, documentation site, prototype gallery, or asset browser. Use for a full redesign or for grouped sidebars, header search, preview frames, segmented controls, filters, and light and dark themes when the user refers to iGym Design, iGym.Deisgn, or the iGym Design Viewer."
+name: design-dashboard
+description: "Apply the iGym Design System viewer style to an existing design system, component library, documentation site, prototype gallery, or asset browser. Use for a full redesign or for grouped sidebars, header search, preview frames, segmented controls, filters, and light and dark themes when the user refers to DesignDashboard, iGym Design, iGym.Deisgn, or the iGym Design Viewer."
 ---
 
-# iGym Viewer Restyle
+# DesignDashboard
 
 Help visitors see where they are, find content, and switch preview options. Preserve the target site's branding, language, data, routes, and workflows. Limit changes to the areas the user requested.
 
