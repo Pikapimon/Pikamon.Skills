@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-Hans">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>素材浏览器 · Atlas</title>
+  <title>Asset browser · Atlas</title>
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="viewer.css">
   <link rel="stylesheet" href="controls.css">
@@ -35,19 +35,23 @@
     #empty { text-align: center; padding: 32px 0; }
     @media(max-width:1120px) { .demo-items { grid-template-columns: repeat(2, minmax(0,1fr)); } }
     @media(max-width:620px) { .demo-items { grid-template-columns: minmax(0,1fr); } .demo-meta { padding-inline: 10px; } }
+    @media(max-width:380px) {
+      .demo-stage .iv-chips { flex-wrap: wrap; gap: 4px; }
+      .demo-stage .iv-chip { gap: 4px; padding-inline: 6px; }
+    }
   </style>
 </head>
 <body class="iv iv-site">
   <header class="iv-top">
-    <button class="iv-top-button iv-menu" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="sections">
+    <button class="iv-top-button iv-menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sections">
       <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
-    <a class="iv-brand" href="#overview" aria-label="Atlas 设计系统总览">
+    <a class="iv-brand" href="#overview" aria-label="Atlas Design System overview">
       <svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#16191d"/><path d="M5 23 13 7h5l-8 16ZM15 23l5-10 5 10Z" fill="#c6f432"/></svg>
       <span>Atlas</span><em>Design System</em>
     </a>
-    <input class="iv-search" type="search" placeholder="筛选页面和组件" aria-label="筛选页面和组件" aria-controls="sections">
-    <button type="button" class="iv-top-button" id="theme" aria-label="切换主题">
+    <input class="iv-search" type="search" placeholder="Filter pages" aria-label="Filter pages and components" aria-controls="sections">
+    <button type="button" class="iv-top-button" id="theme" aria-label="Toggle theme">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
         <g id="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
         <path id="moon" d="M20 15A9 9 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/>
@@ -55,135 +59,135 @@
     </button>
   </header>
   <div class="iv-shell">
-    <nav class="iv-nav" id="sections" aria-label="设计系统">
+    <nav class="iv-nav" id="sections" aria-label="Design system">
       <div class="iv-nav-group">
         <h2 class="iv-nav-label">Start</h2>
-        <a href="#overview">总览</a>
+        <a href="#overview">Overview</a>
       </div>
       <div class="iv-nav-group">
         <h2 class="iv-nav-label">Foundations</h2>
-        <a href="#colors">主题色</a>
-        <a href="#type">文字层级</a>
+        <a href="#colors">Colors</a>
+        <a href="#type">Typography</a>
       </div>
       <div class="iv-nav-group">
         <h2 class="iv-nav-label">Controls</h2>
-        <a href="#buttons">操作按钮</a>
-        <a href="#segment">分段选择</a>
-        <a href="#chips">分类筛选</a>
-        <a href="#floating">浮动工具栏</a>
+        <a href="#buttons">Buttons</a>
+        <a href="#segment">Segmented controls</a>
+        <a href="#chips">Filter chips</a>
+        <a href="#floating">Floating toolbar</a>
       </div>
       <div class="iv-nav-group">
         <h2 class="iv-nav-label">Content</h2>
-        <a href="#cards">导航卡片</a>
-        <a href="#disclosure">折叠面板</a>
+        <a href="#cards">Navigation cards</a>
+        <a href="#disclosure">Disclosure panels</a>
       </div>
       <div class="iv-nav-group">
         <h2 class="iv-nav-label">Screens</h2>
-        <a href="#gallery">素材浏览器</a>
-        <a href="#favorites">我的收藏</a>
+        <a href="#gallery">Asset browser</a>
+        <a href="#favorites">Favorites</a>
       </div>
-      <p id="no-match" class="iv-muted" role="status" hidden>没有匹配的页面</p>
+      <p id="no-match" class="iv-muted" role="status" hidden>No matching pages</p>
     </nav>
     <main class="iv-main" id="main">
       <p class="iv-eyebrow" id="group">Screens</p>
-      <h1 class="iv-title" id="title" tabindex="-1">素材浏览器</h1>
-      <p class="iv-lead" id="lead">切换布局和间距，按类别浏览矢量素材。点亮星标即可收藏。</p>
-      <section data-page="gallery favorites" aria-label="素材预览">
+      <h1 class="iv-title" id="title" tabindex="-1">Asset browser</h1>
+      <p class="iv-lead" id="lead">Browse vector artwork by category. Adjust the layout and spacing, or select a star to save a favorite.</p>
+      <section data-page="gallery favorites" aria-label="Asset preview">
         <div class="iv-frame">
           <div class="iv-frame-bar">
             <b>AssetBrowser</b><span id="counter" role="status"></span>
-            <a class="iv-link" href="#favorites" id="collection">查看收藏</a>
+            <a class="iv-link" href="#favorites" id="collection">View favorites</a>
           </div>
           <div class="iv-tools">
             <div class="iv-field">
-              <span class="iv-label" id="view-label">视图</span>
+              <span class="iv-label" id="view-label">View</span>
               <div class="iv-segment" role="group" aria-labelledby="view-label" data-choice="view">
-                <button type="button" value="grid" aria-pressed="true">网格 <span class="iv-badge">New</span></button>
-                <button type="button" value="list" aria-pressed="false">列表</button>
+                <button type="button" value="grid" aria-pressed="true">Grid <span class="iv-badge">New</span></button>
+                <button type="button" value="list" aria-pressed="false">List</button>
               </div>
             </div>
             <div class="iv-field">
-              <span class="iv-label" id="density-label">间距</span>
+              <span class="iv-label" id="density-label">Spacing</span>
               <div class="iv-segment" role="group" aria-labelledby="density-label" data-choice="density">
-                <button type="button" value="compact" aria-pressed="false">紧凑</button>
-                <button type="button" value="normal" aria-pressed="true">标准</button>
-                <button type="button" value="loose" aria-pressed="false">宽松</button>
+                <button type="button" value="compact" aria-pressed="false">Compact</button>
+                <button type="button" value="normal" aria-pressed="true">Default</button>
+                <button type="button" value="loose" aria-pressed="false">Loose</button>
               </div>
             </div>
           </div>
           <div class="demo-stage">
-            <div class="iv-chips" role="group" aria-label="素材类别" data-choice="category">
-              <button type="button" class="iv-chip" value="all" aria-pressed="true">全部</button>
-              <button type="button" class="iv-chip" value="geometry" style="--iv-category:var(--iv-blue)" aria-pressed="false"><i class="iv-dot"></i>几何</button>
-              <button type="button" class="iv-chip" value="nature" style="--iv-category:var(--iv-orange)" aria-pressed="false"><i class="iv-dot"></i>自然</button>
-              <button type="button" class="iv-chip" value="lines" style="--iv-category:var(--iv-violet)" aria-pressed="false"><i class="iv-dot"></i>线条</button>
+            <div class="iv-chips" role="group" aria-label="Asset category" data-choice="category">
+              <button type="button" class="iv-chip" value="all" aria-pressed="true">All</button>
+              <button type="button" class="iv-chip" value="geometry" style="--iv-category:var(--iv-blue)" aria-pressed="false"><i class="iv-dot"></i>Geometry</button>
+              <button type="button" class="iv-chip" value="nature" style="--iv-category:var(--iv-orange)" aria-pressed="false"><i class="iv-dot"></i>Nature</button>
+              <button type="button" class="iv-chip" value="lines" style="--iv-category:var(--iv-violet)" aria-pressed="false"><i class="iv-dot"></i>Lines</button>
             </div>
             <div class="demo-items" data-view="grid" data-density="normal"></div>
-            <div id="empty" hidden><p class="iv-muted" id="empty-text"></p><button type="button" class="iv-button" id="reset">查看全部素材</button></div>
+            <div id="empty" hidden><p class="iv-muted" id="empty-text"></p><button type="button" class="iv-button" id="reset">Show all assets</button></div>
           </div>
         </div>
-        <h2 class="iv-heading">使用说明</h2>
-        <div class="iv-prose"><p>选择素材下方的下载按钮即可保存 SVG 文件。网格和列表共用同一组筛选条件，切换视图会保留收藏。收藏只在这次预览中保留。</p></div>
-        <details class="iv-details"><summary>查看分段选择的 HTML</summary><div><pre class="iv-source" id="source"></pre></div></details>
+        <h2 class="iv-heading">How to use</h2>
+        <div class="iv-prose"><p>Use the download button on any asset to save it as an SVG. Grid and list views share the same filters and favorites. Favorites last until you reload the demo.</p></div>
+        <details class="iv-details"><summary>View the HTML for the segmented control</summary><div><pre class="iv-source" id="source"></pre></div></details>
       </section>
       <section data-page="overview cards" hidden><div class="iv-cards" id="cards"></div></section>
       <section data-page="colors" hidden><div class="iv-cards" id="swatches"></div></section>
       <section data-page="type" hidden>
         <div class="iv-frame">
           <p class="iv-eyebrow demo-line">Screens · 12 px</p>
-          <p class="iv-title demo-line">素材浏览器</p>
-          <p class="iv-lead demo-line">按类别浏览矢量素材，切换网格和列表。</p>
-          <p class="iv-heading demo-line">使用说明</p>
-          <p class="demo-line">正文使用系统字体，字号为 15 px，行高为 1.55。</p>
+          <p class="iv-title demo-line">Asset browser</p>
+          <p class="iv-lead demo-line">Browse vector artwork by category in a grid or list.</p>
+          <p class="iv-heading demo-line">How to use</p>
+          <p class="demo-line">Body text uses the system font at 15px with a line height of 1.55.</p>
         </div>
       </section>
       <section data-page="buttons" hidden>
-        <div class="iv-frame"><div class="iv-frame-bar"><b>Button</b><span>主操作、次操作和禁用态</span></div>
+        <div class="iv-frame"><div class="iv-frame-bar"><b>Button</b><span>Primary, secondary, and disabled states</span></div>
           <div class="demo-sample">
-            <button type="button" class="iv-button iv-primary" id="save">保存设置</button>
-            <button type="button" class="iv-button" id="undo">撤销</button>
-            <button type="button" class="iv-button" disabled>暂不可用</button>
-            <output id="action-result">尚未保存</output>
+            <button type="button" class="iv-button iv-primary" id="save">Save settings</button>
+            <button type="button" class="iv-button" id="undo">Undo</button>
+            <button type="button" class="iv-button" disabled>Unavailable</button>
+            <output id="action-result">Unsaved changes</output>
           </div>
         </div>
       </section>
       <section data-page="segment" hidden>
-        <div class="iv-frame"><div class="iv-frame-bar"><b>SegmentedControl</b><span>单选</span></div>
+        <div class="iv-frame"><div class="iv-frame-bar"><b>SegmentedControl</b><span>Single selection</span></div>
           <div class="demo-sample">
-            <div class="iv-segment" role="group" aria-label="统计区间" data-choice="period">
-              <button type="button" aria-pressed="true" value="7">近一周</button>
-              <button type="button" aria-pressed="false" value="30">近一月</button>
-              <button type="button" aria-pressed="false" value="90">近三月</button>
+            <div class="iv-segment" role="group" aria-label="Date range" data-choice="period">
+              <button type="button" aria-pressed="true" value="7">7 days</button>
+              <button type="button" aria-pressed="false" value="30">30 days</button>
+              <button type="button" aria-pressed="false" value="90">90 days</button>
             </div>
-            <output id="period-result">过去 7 天</output>
+            <output id="period-result">Last 7 days</output>
           </div>
         </div>
       </section>
       <section data-page="chips" hidden>
-        <div class="iv-frame"><div class="iv-frame-bar"><b>FilterChip</b><span>多选</span></div>
+        <div class="iv-frame"><div class="iv-frame-bar"><b>FilterChip</b><span>Multiple selection</span></div>
           <div class="demo-sample">
-            <div class="iv-chips" role="group" aria-label="文件格式" id="formats">
+            <div class="iv-chips" role="group" aria-label="File format" id="formats">
               <button type="button" class="iv-chip" aria-pressed="true" style="--iv-category:var(--iv-blue)"><i class="iv-dot"></i>SVG</button>
               <button type="button" class="iv-chip" aria-pressed="false" style="--iv-category:var(--iv-orange)"><i class="iv-dot"></i>PNG</button>
               <button type="button" class="iv-chip" aria-pressed="false" style="--iv-category:var(--iv-violet)"><i class="iv-dot"></i>PDF</button>
-            </div><output id="formats-result">已选 SVG</output>
+            </div><output id="formats-result">Selected SVG</output>
           </div>
         </div>
       </section>
       <section data-page="floating" hidden>
-        <div class="iv-frame"><div class="iv-frame-bar"><b>FloatingToolbar</b><span>工具选择</span></div>
+        <div class="iv-frame"><div class="iv-frame-bar"><b>FloatingToolbar</b><span>Tool selection</span></div>
           <div class="demo-sample demo-glass">
-            <div class="iv-glass" role="group" aria-label="工具" data-choice="tool">
-              <button type="button" class="iv-icon" aria-label="指针" value="指针" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 3l15 9-7 1-3 7Z"/></svg></button>
-              <button type="button" class="iv-icon" aria-label="矩形" value="矩形" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/></svg></button>
-              <button type="button" class="iv-icon" aria-label="圆形" value="圆形" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg></button>
+            <div class="iv-glass" role="group" aria-label="Tools" data-choice="tool">
+              <button type="button" class="iv-icon" aria-label="Pointer" value="Pointer" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 3l15 9-7 1-3 7Z"/></svg></button>
+              <button type="button" class="iv-icon" aria-label="Rectangle" value="Rectangle" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/></svg></button>
+              <button type="button" class="iv-icon" aria-label="Circle" value="Circle" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg></button>
             </div>
           </div>
-        </div><p class="iv-muted" id="tool-result" role="status">已选择指针</p>
+        </div><p class="iv-muted" id="tool-result" role="status">Pointer selected</p>
       </section>
       <section data-page="disclosure" hidden>
-        <details class="iv-details" open><summary>支持哪些文件格式？</summary><div>素材库中的所有图形都可下载为 SVG。</div></details>
-        <details class="iv-details"><summary>在哪里查看已收藏的素材？</summary><div>打开<a href="#favorites" class="iv-link">我的收藏</a>即可查看。</div></details>
+        <details class="iv-details" open><summary>Which file formats are available?</summary><div>You can download every asset as an SVG.</div></details>
+        <details class="iv-details"><summary>Where can I find my saved assets?</summary><div>Open <a href="#favorites" class="iv-link">Favorites</a> to see your starred assets.</div></details>
       </section>
     </main>
   </div>

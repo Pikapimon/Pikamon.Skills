@@ -1,45 +1,49 @@
 # Pikamon.Skills
 
-用于 Codex 的个人 Skill 集合。安装前，请确保当前环境能读取这个 GitHub 私有仓库。
+A collection of skills you can install in Codex. You need read access to this private GitHub repository to install them.
 
 ## iGym Design
 
-[`igym-viewer-restyle`](plugins/igym-design/skills/igym-viewer-restyle/SKILL.md) 将 iGym 设计系统的视觉风格迁移到文档站、组件库和素材库。可以改造整站，也可以单独调整左侧分组导航、预览区、分段选项和筛选按钮。
+Use [`igym-viewer-restyle`](plugins/igym-design/skills/igym-viewer-restyle/SKILL.md) to bring the iGym Design System's visual style to a documentation site, component library, or asset browser. Restyle the whole site or focus on the sidebar, preview frame, segmented controls, or filters.
 
-### 直接安装 Skill
+Choose one of the two installation methods below. Both use the same skill files.
 
-将下面这行发给 Codex。
+### Install the skill directly
 
-```text
-$skill-installer 请安装 https://github.com/Pikapimon/Pikamon.Skills/tree/main/plugins/igym-design/skills/igym-viewer-restyle
-```
-
-安装完成后，在新对话里试用。
+Paste this prompt into Codex.
 
 ```text
-$igym-viewer-restyle 请改造当前网站的左侧导航和预览工具栏，保留已有路由、内容和交互，并检查移动端及深浅色主题。
+$skill-installer Install https://github.com/Pikapimon/Pikamon.Skills/tree/main/plugins/igym-design/skills/igym-viewer-restyle
 ```
 
-### 通过插件市场安装
+After installation, try the following prompt in a new conversation.
 
-如果希望通过插件市场管理更新，选择这个方式即可，无需重复安装单独的 Skill。
+```text
+$igym-viewer-restyle Restyle the sidebar and preview toolbar on this site. Keep the existing routes, content, and interactions. Check the mobile layout and both light and dark themes.
+```
+
+### Install through the plugin marketplace
+
+To manage the plugin through the Codex CLI, run these commands.
 
 ```sh
 codex plugin marketplace add Pikapimon/Pikamon.Skills
 codex plugin add igym-design@pikamon-skills
 ```
 
-用 `codex plugin list --marketplace pikamon-skills` 查看安装状态。新开 Codex 会话后使用插件。
+Run `codex plugin list --marketplace pikamon-skills` to check the installation. Start a new Codex session to use the plugin.
 
-## 查看示例
+## Explore the demo
 
-克隆仓库后，用浏览器直接打开 [assets/preview.html](plugins/igym-design/skills/igym-viewer-restyle/assets/preview.html)。示例支持搜索、主题切换和移动端导航，无需启动开发服务器。
+After cloning the repository, open [assets/preview.html](plugins/igym-design/skills/igym-viewer-restyle/assets/preview.html) in a browser. Try search, theme switching, and mobile navigation. The demo runs offline without a development server.
 
-| 资源 | 用途 |
+| Resource | Purpose |
 | --- | --- |
-| [tokens.css](plugins/igym-design/skills/igym-viewer-restyle/assets/tokens.css) | 颜色、字体、间距与尺寸 |
-| [viewer.css](plugins/igym-design/skills/igym-viewer-restyle/assets/viewer.css) | 顶栏、侧栏、内容区和预览框 |
-| [controls.css](plugins/igym-design/skills/igym-viewer-restyle/assets/controls.css) | 分段选择、筛选、按钮与浮动工具栏 |
-| [深色原站](plugins/igym-design/skills/igym-viewer-restyle/references/viewer-dark.png) · [浅色原站](plugins/igym-design/skills/igym-viewer-restyle/references/viewer-light.png) | 对照原始设计 |
+| [tokens.css](plugins/igym-design/skills/igym-viewer-restyle/assets/tokens.css) | Colors, typography, and dimensions |
+| [viewer.css](plugins/igym-design/skills/igym-viewer-restyle/assets/viewer.css) | Header, sidebar, content area, and preview frame |
+| [controls.css](plugins/igym-design/skills/igym-viewer-restyle/assets/controls.css) | Segmented controls, filters, buttons, and floating toolbars |
+| [Dark theme](plugins/igym-design/skills/igym-viewer-restyle/references/viewer-dark.png) · [Light theme](plugins/igym-design/skills/igym-viewer-restyle/references/viewer-light.png) | Screenshots of the original iGym viewer |
 
-插件由 [市场目录](.agents/plugins/marketplace.json) 和 [插件清单](plugins/igym-design/plugin.json) 描述，两种安装方式使用同一份 Skill 文件。扩展仓库时可参阅 [Skills 指南](https://learn.chatgpt.com/docs/build-skills) 和 [插件打包指南](https://developers.openai.com/plugins/build/plugins)。
+## Repository setup
+
+The [marketplace catalog](.agents/plugins/marketplace.json) points to the [plugin manifest](plugins/igym-design/plugin.json). For details on adding more skills and plugins, see the [skills guide](https://learn.chatgpt.com/docs/build-skills) and the [plugin packaging guide](https://developers.openai.com/plugins/build/plugins).

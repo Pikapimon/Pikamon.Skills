@@ -1,58 +1,58 @@
 ---
 name: igym-viewer-restyle
-description: "将 iGym Design System 网页的视觉风格迁移到现有设计系统、组件库、文档站、原型预览站或素材库。适用于整体改版，或单独改造左侧分组导航、顶栏搜索、预览框、分段选项、筛选按钮和深浅色主题。用户提到 iGym Design、iGym.Deisgn、Design Viewer 风格或要求沿用这套侧栏与控件时使用。"
+description: "Apply the iGym Design System viewer style to an existing design system, component library, documentation site, prototype gallery, or asset browser. Use for a full redesign or for grouped sidebars, header search, preview frames, segmented controls, filters, and light and dark themes when the user refers to iGym Design, iGym.Deisgn, or the iGym Design Viewer."
 ---
 
-# iGym 风格网站改造
+# iGym Viewer Restyle
 
-使用户能快速定位当前位置、找到内容、切换预览选项。以目标网站的品牌、语言、数据、路由和操作流程为准。只迁移用户指定的部分。
+Help visitors see where they are, find content, and switch preview options. Preserve the target site's branding, language, data, routes, and workflows. Limit changes to the areas the user requested.
 
-## 选择参考和资源
+## Choose the references and styles
 
-- 整站或导航改造时，先对照 [深色原站](references/viewer-dark.png) 和 [浅色原站](references/viewer-light.png)。截图中的设备、运动内容和示例名称属于原站，目标站沿用自己的内容。
-- [离线示例](assets/preview.html) 展示同一套样式如何用于素材库。直接打开即可。需要查看搜索、抽屉、主题或选中态的绑定时，阅读 [示例脚本](assets/preview.js)。脚本中的路由、示例图形与存储键只供演示。
-- 先读 [主题变量](assets/tokens.css)。改导航、正文或预览框时搭配 [布局样式](assets/viewer.css)。改预览内的选项和按钮时搭配 [控件样式](assets/controls.css)。两份样式均可独立配合变量文件使用。
+- For a site or navigation redesign, compare the original [dark](references/viewer-dark.png) and [light](references/viewer-light.png) screenshots. Use the target site's own content in place of the sample devices, exercise data, and labels.
+- Open the [offline demo](assets/preview.html) directly in a browser to see the same styles applied to an asset library. Read the [demo script](assets/preview.js) for examples of search, drawer behavior, theme switching, and selection state. The routes, artwork, and storage keys belong to the demo.
+- Start with [theme tokens](assets/tokens.css). Add [viewer styles](assets/viewer.css) for navigation, content, and preview frames, or [control styles](assets/controls.css) for preview options and buttons. Either stylesheet works independently with the tokens.
 
-## 在目标项目中落地
+## Integrate with the target project
 
-1. 找到页面入口、共用布局、导航数据源、样式入口、主题状态以及按钮事件。记录一个典型页面和一个复杂页面的现有行为，例如深链接、筛选结果、编辑内容、下载和快捷键。保留已有可用行为，尤其要分清站点导航与预览内部导航。
-2. 优先改现有组件和主题变量。若沿用原类名，将下方对应类的规则映射到原选择器。若采用附带样式，把所需文件复制进目标项目的样式目录，先加载 `tokens.css`，再加载需要的布局或控件文件。用项目的资源管线引用，交付后无需本 Skill 的路径、原站服务器或外部字体。
-3. 在最小改造范围的共同祖先加 `.iv`，整站再加 `.iv-site`。在同一个元素写入 `data-iv-theme="light"` 或 `"dark"`。在 CSS Modules 中显式保留类名前缀或改为模块内映射。已有主题服务负责读写偏好。新站可先读取用户选择，再跟随系统偏好。切换时保持页面、筛选和表单状态。
-4. 先用真实内容做好一页及其移动布局，再把确认过的规则放进共享组件。只接入有真实数据或行为的入口。对于已有的嵌入预览，保留原有隔离与消息机制，按现有接口同步主题和高度。不要用外层 CSS 重置预览内部的排版。
+1. Locate the page entry point, shared layout, navigation data, stylesheet imports, theme state, and event handlers. Check a typical page and a complex one. Record how deep links, filters, edits, downloads, and keyboard shortcuts work. Keep site navigation separate from navigation inside the preview.
+2. Prefer the project's existing components and theme variables. If keeping its class names, map the rules below to the existing selectors. If using the supplied CSS, copy the files into the project and import `tokens.css` before the layout and control styles. Use the project's asset pipeline so the result works without the skill directory, the original site, or external fonts.
+3. Put `.iv` on the nearest common ancestor of the elements you are restyling. Add `.iv-site` for a full site. Set `data-iv-theme="light"` or `data-iv-theme="dark"` on that same element. With CSS Modules, keep the class names global or map them to local names. Use the existing theme service. For a new site, honor a saved preference first, then the system setting. Preserve the current page, filters, and form state when switching themes.
+4. Test one page with real content at desktop and mobile widths before moving shared rules into common components. Connect controls to real data and actions. For embedded previews, keep the existing isolation and messaging model. Use the existing interfaces to synchronize theme and height. Scope the outer CSS so it leaves the preview's own typography intact.
 
-## 还原关键层次
+## Match the visual hierarchy
 
-| 区域 | 附带类名 | 应用方式 |
+| Area | Classes | Layout and behavior |
 | --- | --- | --- |
-| 顶栏 | `.iv-top`、`.iv-brand`、`.iv-search`、`.iv-top-button` | 顶栏高 56px，背景轻透、下方细线。左侧品牌，右侧 280 × 36px 搜索和圆形主题按钮。保留原搜索范围。 |
-| 导航 | `.iv-shell` 内并列 `.iv-nav` 与 `.iv-main` | 桌面左栏默认 260px，在顶栏下独立滚动。每组用 `.iv-nav-group` 和 `.iv-nav-label`，分组标题 11px、低对比度，链接按原顺序排列。当前项用整行浅底、9px 圆角和强调色文字，绑定 `aria-current="page"`。 |
-| 内容 | `.iv-eyebrow`、`.iv-title`、`.iv-lead` | 主栏靠左，最大宽度 1080px。分类、标题、导语分别为 12、34、17px。正文约 78ch。宽表格和代码块在自身范围滚动。 |
-| 预览 | `.iv-frame`、`.iv-frame-bar`、`.iv-tools` | 16px 圆角、1px 边框。标题条放名称、简短说明和已有的打开或下载链接。下一行居中放选项组。说明或源码可放在下方 `.iv-details` 里。 |
-| 概览 | `.iv-cards`、`.iv-card` | 仅给可浏览的同级内容使用网格。宽度允许时，列宽至少 240px、间距 12px。长文保留连续阅读布局。 |
+| Header | `.iv-top`, `.iv-brand`, `.iv-search`, `.iv-top-button` | Use a translucent 56px header with a fine bottom border. Put the brand on the left and a 280 × 36px search field and circular theme button on the right. Keep the original search scope. |
+| Navigation | `.iv-nav` and `.iv-main` side by side inside `.iv-shell` | Let the 260px desktop sidebar scroll independently below the header. Use `.iv-nav-group` and `.iv-nav-label` with muted 11px headings. Keep the original link order. Mark the current link with `aria-current="page"`, a full-width raised background, 9px corners, and accent text. |
+| Content | `.iv-eyebrow`, `.iv-title`, `.iv-lead` | Left-align the main column and cap its width at 1080px. Use 12px for the category, 34px for the title, and 17px for the introduction. Keep prose near 78ch. Let wide tables and code blocks scroll within their own bounds. |
+| Preview | `.iv-frame`, `.iv-frame-bar`, `.iv-tools` | Use 16px corners and a 1px border. Put the name, short description, and existing open or download links in the header strip. Center option groups below it. Put supporting notes or source code in `.iv-details` below the frame. |
+| Overview | `.iv-cards`, `.iv-card` | Use a grid for peer items visitors can browse. Allow at least 240px per column with 12px gaps where space permits. Keep long articles in a continuous reading layout. |
 
-导航筛选应同时隐藏空分组，清空后恢复原顺序。窄屏默认在 860px 收起侧栏，使用 `.iv-menu` 与 `.iv-scrim`。打开时在 `.iv` 上添加布尔属性 `data-iv-open`，关闭时移除属性。同步 `aria-expanded`，阻止焦点进入遮罩下的内容。选择链接、点遮罩或按 Esc 均可收起，键盘关闭时将焦点还给菜单按钮。
+Hide empty navigation groups while filtering and restore the original order when the search clears. At 860px and below, collapse the sidebar into a drawer using `.iv-menu` and `.iv-scrim`. Add the boolean attribute `data-iv-open` to `.iv` when the drawer opens and remove it when the drawer closes. Keep `aria-expanded` in sync. Prevent focus from moving behind the overlay. Close the drawer on link selection, a click on the scrim, or Escape. Return focus to the menu button on keyboard dismissal.
 
-## 按钮与选项
+## Style the controls
 
-- **互斥选项**用 `.iv-field` 包含 `.iv-label` 和 `.iv-segment`。一组选项对应一个真实状态，例如布局、尺寸或视图。轨道内边距 3px，选中项使用实色胶囊和轻阴影。多个组在窄屏换行，单组过长时允许水平滚动。保留原有单选或标签页的键盘语义。
-- **分类筛选**用 `.iv-chips` 和 `.iv-chip`，可通过 `--iv-category` 和 `.iv-dot` 标出类别。保留文字。选中时改变边线和背景，单选与多选按原逻辑处理。
-- **操作**用 `.iv-button`，核心操作叠加 `.iv-primary`，轻量操作叠加 `.iv-quiet`。圆形按钮用 `.iv-icon` 和可读名称。只有浮在内容之上的工具组才用 `.iv-glass`。内容面板保持实色和细边框。
-- **配色**用 `--iv-accent` 作亮黄绿色填充，配 `--iv-on-accent` 深色文字。链接和当前项文字用 `--iv-link`，浅色下为深绿。目标品牌要求其他颜色时，分别校准填充色、填充上的文字和两套主题的链接色。
+- For **segmented controls**, wrap `.iv-label` and `.iv-segment` in `.iv-field`. Bind each group to one choice, such as layout, size, or view. Use 3px of inner padding and a solid pill with a subtle shadow for the selected option. Let groups wrap on small screens and allow horizontal scrolling within a long group. Preserve the keyboard behavior of existing radio groups and tabs.
+- Build **filters** with `.iv-chips` and `.iv-chip`. Pair text labels with optional category dots using `--iv-category` and `.iv-dot`. Change the border and fill on selection. Preserve the original single-select or multi-select behavior.
+- Use `.iv-button` for **actions**. Add `.iv-primary` for the main action or `.iv-quiet` for a low-emphasis action. Give each circular `.iv-icon` button an accessible name. Reserve `.iv-glass` for controls floating above content. Keep content panels solid with fine borders.
+- For **color contrast**, pair the lime `--iv-accent` fill with dark `--iv-on-accent` text. Use `--iv-link` for links and active navigation text. It switches to dark green in the light theme. For other brand colors, check the fill, its foreground, and link contrast in both themes separately.
 
-沿用原状态源驱动按钮与可见结果。以下结构适用于普通的两项切换，点击时同步更新两个按钮的 `aria-pressed` 和实际布局。
+Use the existing application state to drive the controls and the visible result. For this two-way toggle, update both buttons' `aria-pressed` values and the layout together.
 
 ```html
 <div class="iv-field">
-  <span class="iv-label" id="layout-label">视图</span>
+  <span class="iv-label" id="layout-label">View</span>
   <div class="iv-segment" role="group" aria-labelledby="layout-label">
-    <button type="button" aria-pressed="true" value="grid">网格</button>
-    <button type="button" aria-pressed="false" value="list">列表</button>
+    <button type="button" aria-pressed="true" value="grid">Grid</button>
+    <button type="button" aria-pressed="false" value="list">List</button>
   </div>
 </div>
 ```
 
-## 验收
+## Verify the result
 
-- 对照原站截图检查顶栏与侧栏对齐、当前项、主栏留白、预览工具条和浅色文字对比度。分别查看桌面、断点两侧、手机窄屏及长标题。
-- 实测原有深链接、浏览器前进后退、搜索、空结果、主题切换和关键操作。确认切换视图后用户输入仍在，按钮状态和内容一致，禁用态无法触发，隐藏的导航不会截获焦点。
-- 运行项目已有检查。检查控制台、资源路径、整页横向溢出，以及改造范围外的样式。交付时说明改动位置、已验证的交互和未覆盖部分。
+- Compare the header, sidebar alignment, current link, spacing, preview toolbar, and text contrast with the reference screenshots. Check desktop widths, both sides of the breakpoint, narrow phones, and long titles.
+- Test deep links, browser history, search, empty results, theme switching, and key actions. Confirm that changing views preserves input, controls match the visible content, disabled actions stay inactive, and hidden navigation cannot receive focus.
+- Run the project's existing checks. Look for console errors, broken asset paths, horizontal page overflow, and styles leaking outside the requested scope. Report what changed, which interactions you verified, and anything left untested.
