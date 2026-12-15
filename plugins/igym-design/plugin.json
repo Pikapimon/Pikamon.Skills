@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "igym-design",
+  "version": "1.0.0",
+  "description": "将 iGym Design System 的导航、预览区、交互控件和深浅色主题迁移到现有网站。",
+  "author": {
+    "name": "Pikapimon",
+    "url": "https://github.com/Pikapimon"
+  },
+  "repository": "https://github.com/Pikapimon/Pikamon.Skills",
+  "keywords": ["design-system", "css", "ui", "codex-skills"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "iGym Design",
+        "shortDescription": "用 iGym 风格改造文档站、组件库和原型预览站",
+        "longDescription": "在保留目标站点路由和功能的基础上，调整分组导航、顶栏搜索、预览框和按钮选项。包含可独立使用的 CSS、原站截图与离线交互示例。",
+        "developerName": "Pikapimon",
+        "category": "Design",
+        "brandColor": "#C6F432",
+        "defaultPrompt": [
+          "请用 iGym 风格改造当前网站的导航和预览区，保留原有内容与功能。",
+          "仅调整工具栏、分段选项和筛选按钮，并检查深浅色模式。"
+        ]
+      }
+    }
+  }
+}

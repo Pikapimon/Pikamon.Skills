@@ -1,0 +1,53 @@
+/* Put .iv on a single scope. Set data-iv-theme on that same element.
+   Only this token file is shared by the site shell and the preview controls. */
+.iv {
+  color-scheme: dark;
+  --iv-bg: #0b0c0e;
+  --iv-panel: #17191d;
+  --iv-raised: #22252b;
+  --iv-line: #2e3239;
+  --iv-ink: #f5f6f7;
+  --iv-muted: #9aa0a9;
+  --iv-accent: #c6f432;
+  --iv-on-accent: #0b0c0e;
+  --iv-link: #c6f432;
+  --iv-blue: #4da3ff;
+  --iv-orange: #ff8a3d;
+  --iv-violet: #b9a6ff;
+  --iv-green: #2fd4b4;
+  --iv-glass: rgb(44 47 54 / .52);
+  --iv-rim: rgb(255 255 255 / .16);
+  --iv-glint: rgb(255 255 255 / .24);
+  --iv-shadow: 0 10px 30px rgb(0 0 0 / .5);
+  --iv-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, "PingFang SC", sans-serif;
+  --iv-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, "PingFang SC", sans-serif;
+  --iv-rounded: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
+  --iv-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --iv-pill: 999px;
+  --iv-top: 56px;
+  --iv-rail: 260px;
+  --iv-main: 1080px;
+}
+.iv[data-iv-theme="light"] {
+  color-scheme: light;
+  --iv-bg: #f2f2f5;
+  --iv-panel: #fff;
+  --iv-raised: #ebecf0;
+  --iv-line: #d4d6dc;
+  --iv-ink: #111316;
+  --iv-muted: #5c626b;
+  --iv-link: #3f6600;
+  --iv-blue: #1f6fd1;
+  --iv-orange: #d45d0f;
+  --iv-violet: #6a4fd6;
+  --iv-green: #0f8f78;
+  --iv-glass: rgb(255 255 255 / .56);
+  --iv-rim: rgb(255 255 255 / .75);
+  --iv-glint: rgb(255 255 255 / .95);
+  --iv-shadow: 0 10px 30px rgb(17 19 22 / .16);
+}
+.iv, .iv :where([class^="iv-"], [class*=" iv-"]) { box-sizing: border-box; }
+.iv :where([class^="iv-"], [class*=" iv-"], .iv-nav a, .iv-segment button, .iv-details summary):focus-visible {
+  outline: 2px solid var(--iv-link);
+  outline-offset: 2px;
+}

@@ -1,0 +1,20 @@
+{
+  "name": "pikamon-skills",
+  "interface": {
+    "displayName": "Pikamon.Skills"
+  },
+  "plugins": [
+    {
+      "name": "igym-design",
+      "source": {
+        "source": "local",
+        "path": "./plugins/igym-design"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Design"
+    }
+  ]
+}

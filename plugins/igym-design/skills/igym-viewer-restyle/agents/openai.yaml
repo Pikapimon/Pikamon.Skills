@@ -1,0 +1,4 @@
+interface:
+  display_name: "iGym 风格网站改造"
+  short_description: "将 iGym 设计系统的分组导航、预览区和按钮样式迁移到现有网站"
+  default_prompt: "请用 $igym-viewer-restyle 改造当前站点的导航、预览区和交互控件，保留原有内容与功能。"

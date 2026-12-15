@@ -1,0 +1,154 @@
+/* Import after tokens.css. Use .iv on an ancestor. No site navigation required. */
+.iv .iv-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 10px 12px 12px;
+}
+.iv .iv-field {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  gap: 7px;
+}
+.iv .iv-label {
+  font: 600 11px/14px var(--iv-font);
+  letter-spacing: .45px;
+  text-transform: uppercase;
+  color: var(--iv-muted);
+}
+.iv .iv-segment {
+  display: inline-flex;
+  max-width: 100%;
+  min-width: 0;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--iv-line);
+  border-radius: var(--iv-pill);
+  background: var(--iv-raised);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.iv .iv-segment::-webkit-scrollbar, .iv .iv-chips::-webkit-scrollbar { display: none; }
+.iv .iv-segment button, .iv .iv-chip, .iv .iv-button, .iv .iv-icon {
+  appearance: none;
+  flex: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 12px;
+  margin: 0;
+  border: 0;
+  border-radius: var(--iv-pill);
+  font: 600 13px/1.25 var(--iv-font);
+  color: var(--iv-ink);
+  background: transparent;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.iv .iv-segment button { min-height: 28px; color: var(--iv-muted); }
+.iv .iv-segment button:hover:not(:disabled) { color: var(--iv-ink); }
+.iv .iv-segment button:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"]) {
+  background: var(--iv-panel);
+  box-shadow: 0 1px 4px rgb(0 0 0 / .24);
+  color: var(--iv-ink);
+}
+.iv .iv-badge {
+  font: 700 9.5px/14px var(--iv-rounded);
+  padding: 0 5px;
+  border-radius: var(--iv-pill);
+  background: color-mix(in srgb, var(--iv-accent) 22%, transparent);
+  color: var(--iv-link);
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+.iv .iv-segment button:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"]) .iv-badge {
+  background: var(--iv-accent);
+  color: var(--iv-on-accent);
+}
+.iv .iv-chips {
+  display: flex;
+  max-width: 100%;
+  min-width: 0;
+  gap: 6px;
+  align-items: center;
+  overflow-x: auto;
+  padding: 2px;
+  scrollbar-width: none;
+}
+.iv .iv-chip {
+  min-height: 30px;
+  padding: 0 11px;
+  border: 1.5px solid var(--iv-line);
+  background: var(--iv-panel);
+  font-size: 12.5px;
+}
+.iv .iv-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--iv-category, var(--iv-link)); }
+.iv .iv-chip:hover:not(:disabled) { border-color: var(--iv-muted); }
+.iv .iv-chip:is([aria-pressed="true"], [aria-checked="true"]) {
+  border-color: var(--iv-category, var(--iv-link));
+  background: color-mix(in srgb, var(--iv-category, var(--iv-accent)) 16%, var(--iv-raised));
+}
+.iv .iv-button, .iv .iv-icon {
+  min-height: 36px;
+  border: 1px solid var(--iv-line);
+  background: var(--iv-raised);
+}
+.iv .iv-icon { width: 36px; height: 36px; padding: 0; border-radius: 50%; }
+.iv :is(.iv-button, .iv-icon, .iv-chip) svg { width: 17px; height: 17px; flex: none; }
+.iv :is(.iv-button, .iv-icon):hover:not(:disabled) { border-color: var(--iv-muted); }
+.iv :is(.iv-button, .iv-icon)[aria-pressed="true"] { color: var(--iv-link); border-color: var(--iv-link); }
+.iv .iv-button.iv-primary {
+  font-size: 15px;
+  font-weight: 700;
+  min-height: 44px;
+  border-color: transparent;
+  padding-inline: 18px;
+  background: var(--iv-accent);
+  color: var(--iv-on-accent);
+}
+.iv .iv-button.iv-quiet { color: var(--iv-link); background: transparent; border-color: transparent; }
+.iv :is(.iv-button, .iv-icon, .iv-chip, .iv-segment button):disabled { cursor: default; opacity: .45; }
+.iv :is(.iv-chip, .iv-segment button):focus-visible { outline-offset: -2px; }
+.iv .iv-glass {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--iv-pill);
+  background: var(--iv-panel);
+  border: 1px solid var(--iv-rim);
+  box-shadow: inset 0 1px var(--iv-glint), var(--iv-shadow);
+}
+.iv .iv-glass .iv-icon { background: transparent; border-color: transparent; }
+.iv .iv-glass .iv-icon[aria-pressed="true"] { background: var(--iv-raised); }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .iv .iv-glass {
+    background: var(--iv-glass);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    backdrop-filter: blur(18px) saturate(180%);
+  }
+}
+@media (pointer: coarse) {
+  .iv :is(.iv-button, .iv-icon, .iv-chip, .iv-segment button) { min-height: 44px; min-width: 44px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .iv :is(.iv-button, .iv-icon, .iv-chip, .iv-segment button) {
+    transition: color .16s, background-color .16s, box-shadow .16s, transform .14s;
+  }
+  .iv :is(.iv-button, .iv-icon, .iv-chip):not(:disabled):active { transform: scale(.96); }
+}
+@media (forced-colors: active) {
+  .iv :is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="page"]) {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+}
