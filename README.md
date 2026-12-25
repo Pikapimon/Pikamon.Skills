@@ -33,7 +33,36 @@ codex plugin add igym-design@pikamon-skills
 
 Run `codex plugin list --marketplace pikamon-skills` to check the installation. Start a new Codex session to use the plugin.
 
-## Explore the demo
+## CardZoom
+
+Use [CardZoom](plugins/igym-design/skills/card-zoom/SKILL.md) to make any SwiftUI card open into a full page like an App Store Today card. It includes pull to close, a left edge swipe, a border-only bounce, and layouts for iPhone and iPhone Duo. It needs iOS 26 or later, and the iOS 27.1 SDK to build.
+
+### Install the skill directly
+
+```text
+$skill-installer Install https://github.com/Pikapimon/Pikamon.Skills/tree/main/plugins/igym-design/skills/card-zoom
+```
+
+After installation, try the following prompt in a new conversation. The iGym Design plugin also includes this skill.
+
+```text
+$card-zoom Make the recipe cards on this screen open into a full page. Keep the buttons inside each card working, and check every frame of opening and closing.
+```
+
+To see it, boot a simulator and run the demo. It does not need an Xcode project.
+
+```sh
+plugins/igym-design/skills/card-zoom/scripts/run-demo.sh "iPhone 17 Pro"
+```
+
+| Resource | Purpose |
+| --- | --- |
+| [CardZoom.swift](plugins/igym-design/skills/card-zoom/assets/CardZoom.swift) · [CardZoomViews.swift](plugins/igym-design/skills/card-zoom/assets/CardZoomViews.swift) | The two files to copy into an app |
+| [How it works](plugins/igym-design/skills/card-zoom/references/how-it-works.md) | Stages, view hierarchy, and every timing value |
+| [Pitfalls](plugins/igym-design/skills/card-zoom/references/pitfalls.md) | Causes and fixes for flashes, jumps, and dead taps |
+| [iGym plan card](plugins/igym-design/skills/card-zoom/references/igym-plan-card.md) | The original changes and where they are in the template |
+
+## Explore the DesignDashboard demo
 
 After cloning the repository, open [assets/preview.html](plugins/igym-design/skills/design-dashboard/assets/preview.html) in a browser. Try search, theme switching, and mobile navigation. The demo runs offline without a development server.
 
