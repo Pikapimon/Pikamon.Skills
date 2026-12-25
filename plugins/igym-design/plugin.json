@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "igym-design",
-  "version": "1.1.0",
-  "description": "Use DesignDashboard to apply the iGym Design System to an existing site's navigation, previews, controls, and light and dark themes.",
+  "version": "1.2.0",
+  "description": "Use DesignDashboard to apply the iGym Design System to an existing site's navigation, previews, controls, and light and dark themes. Use CardZoom to open SwiftUI cards into full pages like the App Store.",
   "author": {
     "name": "Pikapimon",
     "url": "https://github.com/Pikapimon"
@@ -12,20 +12,23 @@
     "design-system",
     "css",
     "ui",
+    "swiftui",
+    "animation",
     "codex-skills"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "iGym Design",
-        "shortDescription": "Restyle docs, component libraries, and previews with iGym Design",
-        "longDescription": "DesignDashboard adapts the sidebar, header search, preview frames, and controls while preserving existing routes and interactions. Includes modular CSS, reference screenshots, and an offline demo.",
+        "shortDescription": "Restyle sites with iGym Design and add card zooms to SwiftUI apps",
+        "longDescription": "DesignDashboard adapts the sidebar, header search, preview frames, and controls while preserving existing routes and interactions. Includes modular CSS, reference screenshots, and an offline demo. CardZoom adds an App Store style card transition to SwiftUI apps, with reusable Swift files, a runnable demo, and debugging notes.",
         "developerName": "Pikapimon",
         "category": "Design",
         "brandColor": "#C6F432",
         "defaultPrompt": [
           "Use DesignDashboard to restyle the navigation and previews on this site. Keep the existing content and behavior.",
-          "Update only the toolbar, segmented controls, and filters. Check both light and dark themes."
+          "Update only the toolbar, segmented controls, and filters. Check both light and dark themes.",
+          "Use CardZoom to make this SwiftUI card open into a full page with pull to close."
         ]
       }
     }

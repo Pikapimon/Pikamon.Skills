@@ -1,0 +1,4 @@
+interface:
+  display_name: "CardZoom"
+  short_description: "Open any SwiftUI card into a full page like the App Store"
+  default_prompt: "Use $card-zoom to make this card open into a full page with the App Store style zoom, pull to close, and edge swipe."
